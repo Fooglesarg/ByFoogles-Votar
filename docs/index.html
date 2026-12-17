@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votación de salidas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://byfoogles-votar.dalequeva-pagos.workers.dev; frame-ancestors 'none'; base-uri 'none'; form-action 'none'">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1f23);--ink:light-dark(#11292e,#e6f1f0);--mute:light-dark(#4f6468,#9fb5b4);--band:#0e5560;--water:light-dark(#d9f1ef,#123a40);--line:light-dark(#d5e3e2,#24474c);--card:light-dark(#ffffff,#10292e);--acc:#ff6b3d;--acc-ink:light-dark(#c2410c,#ff9b74)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:880px;margin:0 auto}
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:10px 0 0;color:#cfe9e6}
+section.q{margin-bottom:30px}
+section.q h2{font-size:21px;margin-bottom:4px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.hint a{color:var(--acc-ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:left;font:15px Inter,sans-serif;color:var(--ink)}
+.opt small{display:block;color:var(--mute);font-size:13px}
+.opt .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 15px Sora,sans-serif;background:var(--water);color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--acc)}
+.opt[aria-pressed=true] .n{background:var(--acc);color:#fff}
+.opt:focus-visible,.chk input:focus-visible+span,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chks{display:flex;flex-wrap:wrap;gap:8px}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:15px}
+.chk input:checked+span{background:var(--band);border-color:var(--band);color:#fff}
+input[type=text]{font:16px Inter,sans-serif;min-height:44px;width:min(100%,360px);padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+button.main{font:600 16px Inter,sans-serif;min-height:48px;padding:12px 24px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.main:disabled{opacity:.5;cursor:default}
+#estado{margin:14px 0 0;font-size:15px}
+#estado.err{color:var(--acc-ink);font-weight:600}
+.aviso{background:var(--water);border-radius:14px;padding:18px 20px}
+.aviso a{color:var(--acc-ink)}
+.res h2{font-size:24px;margin:28px 0 10px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;align-items:center;padding:6px 0}
+.bar{height:26px;background:var(--water);border-radius:6px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--band);border-radius:6px}
+.row.top .bar i{background:var(--acc)}
+.bar em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:600;color:#fff}
+.quien{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.quien th,.quien td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>¿A dónde vamos?</h1>
+  <p id="sub">Votación de salidas: Patagonia y termas.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div id="sinlink" class="aviso" hidden>
+    <h2>Necesitás tu link personal</h2>
+    <p>Esta votación solo funciona con el link que te mandaron por mensaje. Abrilo desde ahí y vas a ver la votación.</p>
+    <p>Mientras tanto podés hacer el <a href="termas.html">cuestionario de termas</a> para ver cuáles te quedan mejor.</p>
+  </div>
+
+  <p id="cargando">Cargando…</p>
+
+  <form id="f" hidden novalidate>
+    <section class="q">
+      <h2>Tu nombre</h2>
+      <p class="hint">Así te ven las demás en los resultados.</p>
+      <input type="text" id="nombre" maxlength="30" autocomplete="given-name" required>
+    </section>
+
+    <section class="q">
+      <h2>Patagonia: tus tres salidas favoritas</h2>
+      <p class="hint">Tocá en orden: la primera que toques es tu favorita. Tocá de nuevo para sacarla.</p>
+      <div class="opts" id="patagonia"></div>
+    </section>
+
+    <section class="q">
+      <h2>Termas: tus tres favoritas</h2>
+      <p class="hint">¿No sabés cuáles? Hacé el <a href="termas.html">cuestionario de termas</a> y volvé con tus tres primeras ya marcadas.</p>
+      <div class="opts" id="termas"></div>
+    </section>
+
+    <section class="q">
+      <h2>¿Cuándo podés viajar?</h2>
+      <p class="hint">Marcá todas las que te sirvan.</p>
+      <div class="chks" id="fechas"></div>
+    </section>
+
+    <section class="q">
+      <h2>¿Y el auto?</h2>
+      <div class="chks" id="auto"></div>
+    </section>
+
+    <div id="cf"></div>
+    <p><button type="submit" class="main" id="enviar">Votar</button></p>
+    <p id="estado" role="status"></p>
+  </form>
+
+  <div id="res" class="res" hidden></div>
+</div></main>
+
+<script src="config.js"></script>
+<script src="votar.js"></script>
+</body>
+</html>

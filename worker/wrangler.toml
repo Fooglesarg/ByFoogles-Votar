@@ -1,0 +1,24 @@
+name = "byfoogles-votar"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+# Orígenes que pueden llamar al Worker (separados por coma). El de localhost es solo para probar.
+ORIGENES = "https://votar.byfoogles.app"
+# Cierre: 31/01/2027 23:59:59 hora argentina. Después de esta fecha se borra todo (ver README).
+CIERRE = "2027-02-01T02:59:59Z"
+
+# Base de datos: `npx wrangler d1 create byfoogles-votar` y pegar acá el id que devuelve.
+[[d1_databases]]
+binding = "DB"
+database_name = "byfoogles-votar"
+database_id = "343f7071-c770-4609-82e9-6697bccd0811"
+
+# Límite por IP: 20 pedidos por minuto.
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
+
+# Secreto (no va en este archivo): npx wrangler secret put TURNSTILE_SECRET
