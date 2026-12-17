@@ -3,7 +3,7 @@
 // Defensas: origen exacto, Turnstile en cada voto, límite de pedidos por IP, cuerpo chico, validación estricta y fecha de cierre.
 
 const OPCIONES = {
-  patagonia: ["bariloche", "bolson", "sma", "vla"],
+  patagonia: ["bariloche", "bolson", "sma", "vla", "chalten"],
   termas: ["dolores", "guaychu", "tapalque", "concepcion", "colon", "marinas", "victoria", "villaelisa",
     "concordia", "federacion", "chajari", "epecuen", "montecaseros", "lapaz"],
 };

@@ -3,6 +3,7 @@ const O = {
   patagonia: [
     ["bariloche", "Bariloche", "Salida 1"], ["bolson", "El Bolsón", "Salida 2"],
     ["sma", "San Martín de los Andes", "Salida 3 · incluye Junín"], ["vla", "Villa La Angostura", "Salida 4"],
+    ["chalten", "El Chaltén", "Salida 5 · Patagonia austral, se llega volando"],
   ],
   termas: [
     ["dolores", "Dolores", "205 km"], ["guaychu", "Gualeguaychú", "240 km"], ["tapalque", "Tapalqué", "280 km"],
