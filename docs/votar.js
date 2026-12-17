@@ -31,6 +31,7 @@ try {
   t = localStorage.getItem(KT);
 } catch (e) { t = h.get("t"); }
 const pre = (h.get("pre") || "").split(",").filter(id => O.termas.some(o => o[0] === id)).slice(0, 3);
+const prePat = (h.get("pat") || "").split(",").filter(id => O.patagonia.some(o => o[0] === id)).slice(0, 3);
 if (location.hash) history.replaceState(null, "", location.pathname);
 
 async function api(ruta, datos) {
@@ -117,6 +118,7 @@ async function iniciar() {
   try { b = JSON.parse(localStorage.getItem(KB) || "null"); } catch (x) {}
   cargar(b || e.voto);
   if (pre.length === 3) sel.termas = pre;
+  if (prePat.length === 3) sel.patagonia = prePat;
   pintarRanking("patagonia");
   pintarRanking("termas");
   $("f").hidden = false;

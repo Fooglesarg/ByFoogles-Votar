@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿A qué Patagonia vamos?</title>
+<meta name="description" content="Cinco preguntas para ver qué salida de Patagonia te queda mejor y votarla.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f8f7,#071a1d);--ink:light-dark(#11292e,#e6f1f0);--mute:light-dark(#4f6468,#9fb5b4);--band:#0e5560;--teal:#1f8f86;--water:light-dark(#d9f1ef,#123a40);--line:light-dark(#d5e3e2,#24474c);--card:light-dark(#ffffff,#0f272c);--glass:light-dark(rgb(255 255 255/.78),rgb(12 34 39/.72));--acc:#ff6b3d;--acc2:#ff9a5c;--acc-ink:light-dark(#c2410c,#ff9b74);--sombra:light-dark(0 10px 30px rgb(14 85 96/.12),0 10px 30px rgb(0 0 0/.35))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+
+.fluido{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.fluido i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(80px);opacity:.5;will-change:transform;animation:flota 26s ease-in-out infinite alternate}
+.fluido i:nth-child(1){background:#5b9bc4;top:-22vmax;left:-18vmax}
+.fluido i:nth-child(2){background:#3fb8af;top:-10vmax;right:-24vmax;animation-duration:32s;animation-delay:-8s}
+.fluido i:nth-child(3){background:#ff8a5c;bottom:-30vmax;left:10vmax;opacity:.3;animation-duration:38s;animation-delay:-14s}
+.fluido i:nth-child(4){background:#0e5560;bottom:-24vmax;right:-14vmax;opacity:.28;animation-duration:30s;animation-delay:-20s}
+@media(prefers-color-scheme:dark){.fluido i{opacity:.38}.fluido i:nth-child(3){opacity:.22}.fluido i:nth-child(4){opacity:.55}}
+@keyframes flota{0%{transform:translate(0,0) scale(1) rotate(0)}50%{transform:translate(9vmax,7vmax) scale(1.18) rotate(40deg)}100%{transform:translate(-6vmax,12vmax) scale(.92) rotate(80deg)}}
+
+header{position:relative}
+header .wrap{position:relative;z-index:1;padding-bottom:clamp(70px,11vw,120px)}
+.kicker{margin:0 0 10px;font:600 13px Sora,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc-ink)}
+.kicker a{color:inherit}
+header h1{font-size:clamp(34px,6.5vw,60px);letter-spacing:-.02em;background:linear-gradient(100deg,light-dark(#0e5560,#9fe3dc) 0%,light-dark(#1f8f86,#5fd0c4) 45%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+header p.lead{margin:12px 0 0;color:var(--mute);font-size:17px;max-width:40em}
+.paisaje{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(80px,13vw,150px);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.paisaje .m2{fill:light-dark(rgb(14 85 96/.18),rgb(95 208 196/.12))}
+.paisaje .m1{fill:light-dark(rgb(14 85 96/.32),rgb(95 208 196/.2))}
+.paisaje .nieve{fill:light-dark(rgb(255 255 255/.95),rgb(230 241 240/.6))}
+.paisaje .o1 path{fill:light-dark(rgb(63 184 175/.35),rgb(63 184 175/.22))}
+.paisaje .o2 path{fill:light-dark(rgb(91 155 196/.35),rgb(91 155 196/.25))}
+.paisaje .o1{animation:ola 14s linear infinite}
+.paisaje .o2{animation:ola 9s linear infinite reverse}
+@keyframes ola{from{transform:translateX(0)}to{transform:translateX(-1200px)}}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+.vidrio{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid light-dark(rgb(255 255 255/.7),rgb(255 255 255/.08));border-radius:22px;padding:22px clamp(16px,3vw,26px);box-shadow:var(--sombra)}
+form{counter-reset:paso}
+fieldset{border:0;padding:0;margin:0 0 22px;counter-increment:paso}
+fieldset:last-child{margin-bottom:0}
+legend{font-family:Sora,sans-serif;font-weight:600;font-size:18px;margin-bottom:10px;padding:0;display:flex;gap:10px;align-items:flex-start}
+legend::before{content:counter(paso);flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 13px Sora,sans-serif;color:#fff;background:linear-gradient(135deg,var(--band),var(--teal))}
+legend small{display:block;font:400 14px Inter,sans-serif;color:var(--mute);margin-top:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--card);font-size:15px;transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.opts label:hover{transform:translateY(-1px);border-color:light-dark(#9ccfca,#2f6970)}
+.opts input:checked+label{background:linear-gradient(135deg,var(--band),var(--teal));border-color:transparent;color:#fff;box-shadow:0 4px 14px rgb(14 85 96/.3)}
+.opts input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+
+aside{position:sticky;top:16px}
+@media(max-width:900px){aside{position:static}}
+aside h2{font-size:26px;margin-bottom:6px}
+#sum{margin:0 0 16px;color:var(--mute)}
+.res{display:grid;gap:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;animation:aparece .45s cubic-bezier(.2,.7,.2,1) both}
+.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}
+@keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card.first{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent),0 10px 26px -12px var(--acc)}
+.card .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.card h3{font-size:21px}
+.pct{font:700 22px Sora,sans-serif;color:var(--acc-ink)}
+.where{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.card p{margin:6px 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;font-size:13px;color:var(--mute)}
+.facts b{display:block;font:600 16px Sora,sans-serif;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--water)}
+.tags span.ok{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+a.btn{display:inline-flex;align-items:center;font:600 16px Sora,Inter,sans-serif;min-height:48px;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;text-decoration:none;box-shadow:0 10px 24px rgb(255 107 61/.35);transition:transform .18s ease,box-shadow .18s ease}
+a.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgb(255 107 61/.45)}
+button.alt{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;background:transparent;color:var(--ink);border:1.5px solid var(--line);cursor:pointer}
+a.btn:focus-visible,button:focus-visible{outline:3px solid var(--band);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin:16px 0 0}
+.note a{color:var(--acc-ink)}
+
+.todas{margin-top:clamp(18px,3vw,28px)}
+.todas h2{font-size:clamp(22px,3vw,28px)}
+.todas>p{color:var(--mute);margin:6px 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:600}
+.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bar{position:relative;height:28px;background:var(--water);border-radius:8px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:linear-gradient(90deg,var(--band),var(--teal));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.row.win .bar i{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.bar em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgb(0 0 0/.35)}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="fluido" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="band"><div class="wrap">
+  <p class="kicker"><a href="index.html">Votación</a> · Patagonia 2027</p>
+  <h1>¿A qué Patagonia vamos?</h1>
+  <p class="lead">Cinco preguntas rápidas y las cinco salidas se ordenan solas. Después podés votar tus tres primeras con un toque.</p>
+</div>
+<svg class="paisaje" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+  <polygon class="m2" points="0,150 0,95 90,70 170,88 260,40 330,72 420,55 520,90 600,60 690,30 760,64 860,48 950,80 1040,52 1120,74 1200,58 1200,150"/>
+  <polygon class="m1" points="0,150 0,110 120,92 210,108 300,78 352,52 378,74 430,96 540,84 640,104 760,86 812,44 840,22 866,46 900,78 1010,96 1100,84 1200,100 1200,150"/>
+  <polygon class="nieve" points="352,52 341,62 364,62"/><polygon class="nieve" points="840,22 830,36 851,36"/><polygon class="nieve" points="812,44 805,52 820,52"/>
+  <g class="o1"><path d="M0 118 Q150 106 300 118 T600 118 T900 118 T1200 118 T1500 118 T1800 118 T2100 118 T2400 118 V150 H0Z"/></g>
+  <g class="o2"><path d="M0 130 Q150 142 300 130 T600 130 T900 130 T1200 130 T1500 130 T1800 130 T2100 130 T2400 130 V150 H0Z"/></g>
+</svg>
+</header>
+
+<main class="band"><div class="wrap">
+  <div class="main">
+    <form id="f" class="vidrio">
+      <fieldset><legend><span>¿Cuántos días tenemos?</span></legend>
+        <div class="opts">
+          <input type="radio" name="dias" id="d1" value="corto"><label for="d1">4 o 5 días</label>
+          <input type="radio" name="dias" id="d2" value="semana" checked><label for="d2">Una semana</label>
+          <input type="radio" name="dias" id="d3" value="largo"><label for="d3">10 días o más</label>
+        </div></fieldset>
+      <fieldset><legend><span>¿Cómo nos movemos allá?</span></legend>
+        <div class="opts">
+          <input type="radio" name="auto" id="a1" value="no" checked><label for="a1">Sin auto: bus y a pie</label>
+          <input type="radio" name="auto" id="a2" value="si"><label for="a2">Con auto</label>
+        </div></fieldset>
+      <fieldset><legend><span>¿Qué paisaje nos tira más?</span></legend>
+        <div class="opts">
+          <input type="radio" name="paisaje" id="p1" value="montana" checked><label for="p1">Montaña y refugios</label>
+          <input type="radio" name="paisaje" id="p2" value="lagos"><label for="p2">Lagos y playas</label>
+          <input type="radio" name="paisaje" id="p3" value="epico"><label for="p3">Glaciares y volcanes</label>
+          <input type="radio" name="paisaje" id="p4" value="tranquilo"><label for="p4">Bosque y poca gente</label>
+        </div></fieldset>
+      <fieldset><legend><span>¿Cuánto queremos caminar?</span></legend>
+        <div class="opts">
+          <input type="radio" name="caminar" id="c1" value="corto"><label for="c1">Paseos cortos</label>
+          <input type="radio" name="caminar" id="c2" value="dia" checked><label for="c2">Caminatas de un día</label>
+          <input type="radio" name="caminar" id="c3" value="mochila"><label for="c3">Travesías con mochila</label>
+        </div></fieldset>
+      <fieldset><legend><span>¿Qué más nos gustaría?<small>Podés marcar varias.</small></span></legend>
+        <div class="opts">
+          <input type="checkbox" name="x" id="x1" value="termas"><label for="x1">Termas naturales</label>
+          <input type="checkbox" name="x" id="x2" value="pueblo"><label for="x2">Pueblo con cervecerías</label>
+          <input type="checkbox" name="x" id="x3" value="lejos"><label for="x3">Ir más lejos, aunque haya que volar</label>
+          <input type="checkbox" name="x" id="x4" value="encadenar"><label for="x4">Encadenar dos salidas</label>
+        </div></fieldset>
+    </form>
+
+    <aside class="vidrio" aria-live="polite">
+      <h2>Las que mejor te quedan</h2>
+      <p id="sum"></p>
+      <div class="res" id="res"></div>
+      <div class="actions">
+        <a class="btn" id="ir" href="index.html">Votar estas salidas</a>
+        <button type="button" class="alt" id="reset">Volver a empezar</button>
+      </div>
+      <p class="note">Al votar se marcan solas en tu voto, en este orden, y las podés cambiar. El voto se hace con tu link personal: si todavía no lo abriste en este teléfono, abrilo primero desde el mensaje.</p>
+    </aside>
+  </div>
+
+  <section class="vidrio todas">
+    <h2>Las cinco salidas</h2>
+    <p>Ordenadas según tus respuestas. El detalle de cada una (campings, rutas día por día y qué confirmar) está en su PDF.</p>
+    <div id="list"></div>
+  </section>
+</div></main>
+
+<script src="patagonia.js"></script>
+</body>
+</html>
