@@ -22,7 +22,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const KT = "votar-link", KB = "votar-borrador";
 const sel = { patagonia: [], termas: [] };
-const MOV = window.MOV || { revelar() {}, confeti() {} };
+const MOV = window.MOV || { revelar() {}, confeti() {}, rotar() {} };
+// Fotos de cada opción (docs/fotos.js, generado): [ruta, lugar]. Si falta, queda solo la principal.
+const LISTA = (k, id) => (window.FOTOS && window.FOTOS[k] && window.FOTOS[k][id]) || [[FOTO[k](id), ""]];
 let cfToken = null, cfId = null;
 
 // El link personal llega como #t=CODIGO: se guarda en este teléfono y se borra de la barra de direcciones.
@@ -44,11 +46,17 @@ async function api(ruta, datos) {
 }
 
 // Las fotos se arman una sola vez; después solo cambian el número y el estado.
+// Cada tarjeta tiene dos capas de foto que se van turnando (las maneja MOV.rotar).
 function armarGaleria(k) {
-  $(k).innerHTML = O[k].map(([id, n, s]) => `<button type="button" class="foto" data-k="${k}" data-id="${id}" aria-pressed="false">
-    <img src="${FOTO[k](id)}" alt="" loading="lazy" decoding="async"><span class="rk" aria-hidden="true"></span>
-    <span class="tx"><b>${esc(n)}</b><small>${esc(s)}</small></span></button>`).join("");
+  $(k).innerHTML = O[k].map(([id, n, s]) => {
+    const l = LISTA(k, id), varias = l.length > 1;
+    return `<button type="button" class="foto" data-k="${k}" data-id="${id}" aria-pressed="false">
+    <img class="capa on" src="${l[0][0]}" alt="" loading="lazy" decoding="async"><img class="capa" alt="" decoding="async">
+    <span class="rk" aria-hidden="true"></span>${varias ? `<span class="pts" aria-hidden="true">${l.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</span>` : ""}
+    <span class="tx">${varias ? `<span class="donde" aria-hidden="true">${esc(l[0][1])}</span>` : ""}<b>${esc(n)}</b><small>${esc(s)}</small></span><span class="espera" aria-hidden="true"></span></button>`;
+  }).join("");
   MOV.revelar($(k).children, 0.05);
+  MOV.rotar($(k).querySelectorAll(".foto"), c => LISTA(k, c.dataset.id));
 }
 function pintarRanking(k) {
   $(k).querySelectorAll(".foto").forEach(b => {

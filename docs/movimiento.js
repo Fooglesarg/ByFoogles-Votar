@@ -119,9 +119,76 @@ window.MOV = (() => {
     }
   }
 
+  // Fondo vivo: burbujas de luz que suben, mar de olas abajo y manchas que se corren al bajar (--sy).
+  function fondo() {
+    const f = document.querySelector(".fluido");
+    if (!f || quieto) return;
+    const n = innerWidth < 600 ? 11 : 20, colores = ["63 184 175", "255 154 92", "91 155 196", "255 255 255", "31 143 134"];
+    let h = "";
+    for (let i = 0; i < n; i++) {
+      const bokeh = Math.random() < 0.3, s = bokeh ? 40 + Math.random() * 60 : 8 + Math.random() * 18, t = 16 + Math.random() * 20;
+      h += `<b class="burbuja${bokeh ? " bokeh" : ""}" style="--x:${(Math.random() * 100).toFixed(1)}%;--s:${s.toFixed(0)}px;--t:${t.toFixed(1)}s;--d:${(-Math.random() * t).toFixed(1)}s;--dx:${((Math.random() - 0.5) * 18).toFixed(1)}vw;--o:${(bokeh ? 0.25 + Math.random() * 0.2 : 0.45 + Math.random() * 0.4).toFixed(2)};--c:${colores[i % colores.length]}"></b>`;
+    }
+    const ola = (y, a) => `<svg viewBox="0 0 2400 100" preserveAspectRatio="none"><path d="M0 ${y} Q150 ${y - a} 300 ${y} T600 ${y} T900 ${y} T1200 ${y} T1500 ${y} T1800 ${y} T2100 ${y} T2400 ${y} V100 H0Z"/></svg>`;
+    f.insertAdjacentHTML("beforeend", h + `<div class="mar">${ola(30, 22)}${ola(40, 18)}${ola(45, 14)}</div>`);
+    let pend = false;
+    addEventListener("scroll", () => {
+      if (pend) return;
+      pend = true;
+      requestAnimationFrame(() => { pend = false; f.style.setProperty("--sy", Math.round(scrollY)); });
+    }, { passive: true });
+  }
+
+  // Fotos que van pasando en cada tarjeta. Cada tarjeta tiene solo dos capas (la que se ve y la que viene),
+  // y solo cambian las que están en pantalla, así no se llena la memoria. Con el mouse encima pasan más rápido.
+  function rotar(tarjetas, lista) {
+    if (quieto) return;
+    const vis = new Set(), estado = new Map();
+    const obs = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }), { rootMargin: "80px" }) : null;
+    [...tarjetas].forEach((c, k) => {
+      if (lista(c).length < 2) return;
+      estado.set(c, { i: 0, prox: performance.now() + 3000 + ((k * 1300) % 5000) + Math.random() * 1500, ocupado: false });
+      if (obs) obs.observe(c); else vis.add(c);
+      c.addEventListener("pointerenter", () => { const s = estado.get(c); s.prox = Math.min(s.prox, performance.now() + 2300); });
+    });
+    setInterval(() => {
+      if (document.hidden) return;
+      const ahora = performance.now();
+      estado.forEach((s, c) => {
+        if (!vis.has(c) || s.ocupado || ahora < s.prox) return;
+        const l = lista(c), sig = (s.i + 1) % l.length;
+        const on = c.querySelector("img.capa.on"), off = [...c.querySelectorAll("img.capa")].find(x => x !== on);
+        if (!on || !off) return;
+        s.ocupado = true;
+        off.src = l[sig][0];
+        (off.decode ? off.decode() : Promise.resolve()).catch(() => {}).then(() => {
+          on.classList.remove("on");
+          off.classList.add("on");
+          s.i = sig;
+          s.ocupado = false;
+          s.prox = performance.now() + (c.matches(":hover") ? 2400 : 4500 + Math.random() * 3000);
+          c.querySelectorAll(".pts i").forEach((p, k) => p.classList.toggle("on", k === sig));
+          const d = c.querySelector(".donde");
+          if (d) { d.classList.add("cambia"); setTimeout(() => { d.textContent = l[sig][1]; d.classList.remove("cambia"); }, 350); }
+        });
+      });
+    }, 400);
+  }
+
+  // Zoom con el mouse: crece hacia adentro de la grilla para no salirse por los costados.
+  addEventListener("pointerover", ev => {
+    const c = ev.target.closest?.(".galeria .foto");
+    if (!c || ev.pointerType !== "mouse") return;
+    const g = c.parentElement.getBoundingClientRect(), r = c.getBoundingClientRect();
+    const x = r.left - g.left < 8 ? "left" : g.right - r.right < 8 ? "right" : "center";
+    const y = r.top - g.top < 8 ? "top" : g.bottom - r.bottom < 8 ? "bottom" : "center";
+    c.style.transformOrigin = `${x} ${y}`;
+  }, { passive: true });
+
   document.addEventListener("DOMContentLoaded", () => {
+    fondo();
     carrusel();
     revelar(document.querySelectorAll("[data-rev]"), 0);
   });
-  return { revelar, reordenar, contar, confeti, quieto };
+  return { revelar, reordenar, contar, confeti, rotar, quieto };
 })();
