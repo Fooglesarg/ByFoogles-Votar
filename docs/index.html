@@ -6,157 +6,91 @@
 <title>Votación de salidas</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b2a2f">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://byfoogles-votar.dalequeva-pagos.workers.dev; frame-ancestors 'none'; base-uri 'none'; form-action 'none'">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f8f7,#071a1d);--ink:light-dark(#11292e,#e6f1f0);--mute:light-dark(#4f6468,#9fb5b4);--band:#0e5560;--teal:#1f8f86;--water:light-dark(#d9f1ef,#123a40);--line:light-dark(#d5e3e2,#24474c);--card:light-dark(#ffffff,#0f272c);--glass:light-dark(rgb(255 255 255/.78),rgb(12 34 39/.72));--acc:#ff6b3d;--acc2:#ff9a5c;--acc-ink:light-dark(#c2410c,#ff9b74);--sombra:light-dark(0 10px 30px rgb(14 85 96/.12),0 10px 30px rgb(0 0 0/.35))}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
-.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
-.wrap{max-width:880px;margin:0 auto}
-
-/* Fondo fluido: manchas de color desenfocadas que se mueven lento */
-.fluido{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
-.fluido i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(80px);opacity:.5;will-change:transform;animation:flota 26s ease-in-out infinite alternate}
-.fluido i:nth-child(1){background:#3fb8af;top:-22vmax;left:-18vmax}
-.fluido i:nth-child(2){background:#5b9bc4;top:-10vmax;right:-24vmax;animation-duration:32s;animation-delay:-8s}
-.fluido i:nth-child(3){background:#ff8a5c;bottom:-30vmax;left:10vmax;opacity:.32;animation-duration:38s;animation-delay:-14s}
-.fluido i:nth-child(4){background:#0e5560;bottom:-24vmax;right:-14vmax;opacity:.28;animation-duration:30s;animation-delay:-20s}
-@keyframes flota{0%{transform:translate(0,0) scale(1) rotate(0)}50%{transform:translate(9vmax,7vmax) scale(1.18) rotate(40deg)}100%{transform:translate(-6vmax,12vmax) scale(.92) rotate(80deg)}}
-
-/* Encabezado con montañas y agua */
-header{position:relative;color:var(--ink);padding-bottom:0}
-header .wrap{position:relative;z-index:1;padding-bottom:clamp(70px,11vw,120px)}
-.kicker{margin:0 0 10px;font:600 13px Sora,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc-ink)}
-header h1{font-size:clamp(36px,7vw,64px);letter-spacing:-.02em;background:linear-gradient(100deg,light-dark(#0e5560,#9fe3dc) 0%,light-dark(#1f8f86,#5fd0c4) 45%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-header p#sub{margin:12px 0 0;color:var(--mute);font-size:17px;max-width:36em}
-.paisaje{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(80px,13vw,150px);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
-.paisaje .m2{fill:light-dark(rgb(14 85 96/.18),rgb(95 208 196/.12))}
-.paisaje .m1{fill:light-dark(rgb(14 85 96/.32),rgb(95 208 196/.2))}
-.paisaje .nieve{fill:light-dark(rgb(255 255 255/.95),rgb(230 241 240/.6))}
-.paisaje .o1 path{fill:light-dark(rgb(63 184 175/.35),rgb(63 184 175/.22))}
-.paisaje .o2 path{fill:light-dark(rgb(91 155 196/.35),rgb(91 155 196/.25))}
-.paisaje .o1{animation:ola 14s linear infinite}
-.paisaje .o2{animation:ola 9s linear infinite reverse}
-@keyframes ola{from{transform:translateX(0)}to{transform:translateX(-1200px)}}
-
-/* Tarjetas de vidrio con pasos numerados */
-main .wrap{counter-reset:paso}
-section.q,.aviso,.res{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid light-dark(rgb(255 255 255/.7),rgb(255 255 255/.08));border-radius:22px;padding:22px clamp(16px,3vw,26px);box-shadow:var(--sombra)}
-section.q{margin-bottom:18px;animation:aparece .6s cubic-bezier(.2,.7,.2,1) both}
-section.q:nth-of-type(2){animation-delay:.07s}section.q:nth-of-type(3){animation-delay:.14s}section.q:nth-of-type(4){animation-delay:.21s}section.q:nth-of-type(5){animation-delay:.28s}
-@keyframes aparece{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-section.q h2{font-size:21px;margin-bottom:4px;display:flex;align-items:center;gap:10px;counter-increment:paso}
-section.q h2::before{content:counter(paso);flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:700 14px Sora,sans-serif;color:#fff;background:linear-gradient(135deg,var(--band),var(--teal))}
-.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
-.hint a{color:var(--acc-ink)}
-
-/* Opciones */
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
-.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:left;font:15px Inter,sans-serif;color:var(--ink);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
-.opt:hover{transform:translateY(-2px);box-shadow:0 8px 20px light-dark(rgb(14 85 96/.14),rgb(0 0 0/.4));border-color:light-dark(#9ccfca,#2f6970)}
-.opt:active{transform:translateY(0) scale(.98)}
-.opt small{display:block;color:var(--mute);font-size:13px}
-.opt .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px Sora,sans-serif;background:var(--water);color:var(--mute);transition:background .2s ease}
-.opt[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
-.opt[aria-pressed=true] .n{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 4px 12px rgb(255 107 61/.45)}
-.opt:focus-visible,.chk input:focus-visible+span,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.chks{display:flex;flex-wrap:wrap;gap:8px}
-.chk input{position:absolute;opacity:0;width:1px;height:1px}
-.chk span{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:15px;transition:transform .15s ease,background .2s ease,border-color .2s ease}
-.chk span:hover{transform:translateY(-1px);border-color:light-dark(#9ccfca,#2f6970)}
-.chk input:checked+span{background:linear-gradient(135deg,var(--band),var(--teal));border-color:transparent;color:#fff;box-shadow:0 4px 14px rgb(14 85 96/.3)}
-input[type=text]{font:16px Inter,sans-serif;min-height:46px;width:min(100%,360px);padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
-input[type=text]:focus{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
-
-/* Botón */
-button.main{font:600 17px Sora,Inter,sans-serif;min-height:52px;padding:14px 30px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;cursor:pointer;box-shadow:0 10px 24px rgb(255 107 61/.38);transition:transform .18s ease,box-shadow .18s ease}
-button.main:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgb(255 107 61/.45)}
-button.main:active{transform:translateY(0) scale(.98)}
-button.main:disabled{opacity:.5;cursor:default;transform:none}
-#cf{margin:6px 0 4px}
-#estado{margin:14px 0 0;font-size:15px}
-#estado.err{color:var(--acc-ink);font-weight:600}
-#cargando{color:var(--mute);animation:late 1.4s ease-in-out infinite}
-@keyframes late{50%{opacity:.4}}
-.aviso a{color:var(--acc-ink)}
-.aviso h2{margin-bottom:8px}
-
-/* Resultados */
-.res{margin-top:22px}
-.res h2{font-size:22px;margin:26px 0 10px}
-.res h2:first-child{margin-top:0;font-size:26px}
-.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;align-items:center;padding:6px 0}
-.bar{height:28px;background:var(--water);border-radius:8px;position:relative;overflow:hidden}
-.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--band),var(--teal));border-radius:8px;transform-origin:left;animation:crece 1s cubic-bezier(.2,.7,.2,1) both}
-.row:nth-child(2) .bar i{animation-delay:.06s}.row:nth-child(3) .bar i{animation-delay:.12s}.row:nth-child(4) .bar i{animation-delay:.18s}.row:nth-child(5) .bar i{animation-delay:.24s}
-.row.top .bar i{background:linear-gradient(90deg,var(--acc),var(--acc2))}
-@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.bar em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgb(0 0 0/.35)}
-.quien{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
-.quien th,.quien td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.quien th{font:600 13px Sora,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-.quien tbody tr{transition:background .15s ease}
-.quien tbody tr:hover{background:color-mix(in srgb,var(--teal) 8%,transparent)}
-.scroll{overflow-x:auto}
-[hidden]{display:none!important}
-@media(max-width:560px){.row{grid-template-columns:1fr;gap:2px}}
-@media(prefers-color-scheme:dark){.fluido i{opacity:.38}.fluido i:nth-child(3){opacity:.24}.fluido i:nth-child(4){opacity:.55}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="preload" as="image" href="img/h-gutierrez.webp">
+<link rel="stylesheet" href="estilo.css">
+<script src="movimiento.js"></script>
 </head>
 <body>
 <div class="fluido" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<header class="band"><div class="wrap">
-  <p class="kicker">Patagonia · Termas · 2027</p>
-  <h1>¿A dónde vamos?</h1>
-  <p id="sub">Votación de salidas: Patagonia y termas.</p>
-</div>
-<svg class="paisaje" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
-  <polygon class="m2" points="0,150 0,95 90,70 170,88 260,40 330,72 420,55 520,90 600,60 690,30 760,64 860,48 950,80 1040,52 1120,74 1200,58 1200,150"/>
-  <polygon class="m1" points="0,150 0,110 120,92 210,108 300,78 352,52 378,74 430,96 540,84 640,104 760,86 812,44 840,22 866,46 900,78 1010,96 1100,84 1200,100 1200,150"/>
-  <polygon class="nieve" points="352,52 341,62 364,62"/><polygon class="nieve" points="840,22 830,36 851,36"/><polygon class="nieve" points="812,44 805,52 820,52"/>
-  <g class="o1"><path d="M0 118 Q150 106 300 118 T600 118 T900 118 T1200 118 T1500 118 T1800 118 T2100 118 T2400 118 V150 H0Z"/></g>
-  <g class="o2"><path d="M0 130 Q150 142 300 130 T600 130 T900 130 T1200 130 T1500 130 T1800 130 T2100 130 T2400 130 V150 H0Z"/></g>
-</svg>
+
+<header class="hero">
+  <div class="fotos" aria-hidden="true">
+    <img class="on" src="img/h-gutierrez.webp" alt="" data-lugar="Lago Gutiérrez · Bariloche">
+    <img data-src="img/h-federacion.webp" alt="" data-lugar="Termas de Federación · Entre Ríos" style="--x:2%;--y:-1%">
+    <img data-src="img/h-torre.webp" alt="" data-lugar="Cerro Torre · El Chaltén" style="--x:-2%;--y:1%">
+    <img data-src="img/h-lapaz.webp" alt="" data-lugar="Atardecer en La Paz · Entre Ríos" style="--x:1%;--y:2%">
+    <img data-src="img/h-lanin.webp" alt="" data-lugar="Volcán Lanín · Junín de los Andes" style="--x:-1%;--y:-2%">
+    <img data-src="img/h-correntoso.webp" alt="" data-lugar="Río Correntoso · Villa La Angostura" style="--x:2%;--y:1%">
+  </div>
+  <div class="wrap">
+    <p class="kicker">Patagonia · Termas · 2027</p>
+    <h1><span class="w" style="--i:0">¿A</span> <span class="w" style="--i:1">dónde</span> <span class="w" style="--i:2">vamos?</span></h1>
+    <p class="lead" id="sub">Votación de salidas: Patagonia y termas.</p>
+    <div class="pie"><div class="puntos" aria-hidden="true"></div><span class="lugar" aria-hidden="true"></span></div>
+  </div>
+  <svg class="olas" viewBox="0 0 2400 110" preserveAspectRatio="none" aria-hidden="true">
+    <path class="a" d="M0 58 Q150 34 300 58 T600 58 T900 58 T1200 58 T1500 58 T1800 58 T2100 58 T2400 58 V110 H0Z"/>
+    <path class="b" d="M0 74 Q150 94 300 74 T600 74 T900 74 T1200 74 T1500 74 T1800 74 T2100 74 T2400 74 V110 H0Z"/>
+  </svg>
+  <a class="bajar" href="#principal" aria-label="Bajar a la votación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
 </header>
 
-<main class="band"><div class="wrap">
-  <div id="sinlink" class="aviso" hidden>
+<main class="band" id="principal"><div class="wrap">
+  <div id="sinlink" class="aviso" hidden data-rev>
     <h2>Necesitás tu link personal</h2>
     <p>Esta votación solo funciona con el link que te mandaron por mensaje. Abrilo desde ahí y vas a ver la votación.</p>
-    <p>Mientras tanto podés hacer el <a href="patagonia.html">cuestionario de Patagonia</a> y el <a href="termas.html">de termas</a> para ver cuáles te quedan mejor.</p>
+    <p>Mientras tanto podés hacer los cuestionarios para ver qué te queda mejor:</p>
+    <div class="atajos">
+      <a class="foto" href="patagonia.html"><img src="img/p-chalten.webp" alt="" loading="lazy"><span class="tx"><b>Cuestionario de Patagonia</b><small>Cinco preguntas · cinco salidas</small></span></a>
+      <a class="foto" href="termas.html"><img src="img/t-federacion.webp" alt="" loading="lazy"><span class="tx"><b>Cuestionario de termas</b><small>Seis preguntas · 14 complejos</small></span></a>
+    </div>
   </div>
 
-  <p id="cargando">Cargando…</p>
+  <p id="cargando">Cargando</p>
+
+  <nav class="avance" id="avance" hidden aria-label="Tu avance">
+    <div class="pasos">
+      <a href="#q-nombre" data-p="nombre"><i></i><span>Nombre</span></a>
+      <a href="#q-patagonia" data-p="patagonia"><i></i><span>Patagonia</span></a>
+      <a href="#q-termas" data-p="termas"><i></i><span>Termas</span></a>
+      <a href="#q-fechas" data-p="fechas"><i></i><span>Fechas</span></a>
+      <a href="#q-auto" data-p="auto"><i></i><span>Auto</span></a>
+    </div>
+    <span class="cuenta" id="cuenta">0 de 5</span>
+    <div class="barra"><i id="barra"></i></div>
+  </nav>
 
   <form id="f" hidden novalidate>
-    <section class="q">
+    <section class="q" id="q-nombre" data-rev>
       <h2>Tu nombre</h2>
       <p class="hint">Así te ven las demás en los resultados.</p>
       <input type="text" id="nombre" maxlength="30" autocomplete="given-name" required>
     </section>
 
-    <section class="q">
+    <section class="q" id="q-patagonia" data-rev>
       <h2>Patagonia: tus tres salidas favoritas</h2>
       <p class="hint">Tocá en orden: la primera que toques es tu favorita. Tocá de nuevo para sacarla. ¿No sabés cuáles? Hacé el <a href="patagonia.html">cuestionario de Patagonia</a>.</p>
-      <div class="opts" id="patagonia"></div>
+      <div class="galeria cinco" id="patagonia"></div>
+      <ol class="podio" id="podio-patagonia" aria-label="Tu orden de Patagonia"></ol>
     </section>
 
-    <section class="q">
+    <section class="q" id="q-termas" data-rev>
       <h2>Termas: tus tres favoritas</h2>
       <p class="hint">¿No sabés cuáles? Hacé el <a href="termas.html">cuestionario de termas</a> y volvé con tus tres primeras ya marcadas.</p>
-      <div class="opts" id="termas"></div>
+      <div class="galeria chica" id="termas"></div>
+      <ol class="podio" id="podio-termas" aria-label="Tu orden de termas"></ol>
     </section>
 
-    <section class="q">
+    <section class="q" id="q-fechas" data-rev>
       <h2>¿Cuándo podés viajar?</h2>
       <p class="hint">Marcá todas las que te sirvan.</p>
       <div class="chks" id="fechas"></div>
     </section>
 
-    <section class="q">
+    <section class="q" id="q-auto" data-rev>
       <h2>¿Y el auto?</h2>
       <div class="chks" id="auto"></div>
     </section>
@@ -168,6 +102,8 @@ button.main:disabled{opacity:.5;cursor:default;transform:none}
 
   <div id="res" class="res" hidden></div>
 </div></main>
+
+<footer class="creditos-pie">Fotos de Wikimedia Commons · <a href="creditos.html">créditos</a></footer>
 
 <script src="config.js"></script>
 <script src="votar.js"></script>

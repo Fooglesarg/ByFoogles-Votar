@@ -36,23 +36,38 @@ function score(){
     return{...o,s:Math.max(0,Math.min(100,s)),why,out:o.km>max};
   });
 }
+const MOV=window.MOV||{contar:(el,v,s)=>{el.textContent=v+s}};
+const foto=id=>`img/t-${id}.webp`;
+const tagsDe=o=>o.t.map(t=>`<span class="${o.why.includes(TL[t])?"ok":""}">${esc(TL[t])}</span>`).join("");
 function card(o,i){
-  return `<article class="card${i===0?" first":""}"><div class="hd"><h3>${esc(o.n)}</h3><span class="pct">${o.s}%</span></div>
-  <div class="where">${esc(o.p)}</div><p>${esc(o.d)}</p>
+  return `<article class="card nueva${i===0?" first":""}" data-id="${o.id}" style="--d:${i*0.08}s">
+  <div class="ci"><img src="${foto(o.id)}" alt="" decoding="async"><span class="medalla">${i+1}</span><h3>${esc(o.n)}</h3><span class="pct" data-v="${o.s}">${o.s}%</span></div>
+  <div class="cb"><div class="where">${esc(o.p)}</div><p>${esc(o.d)}</p>
   <div class="facts"><div><b>${o.km} km</b>${hrs(o.km)} de auto</div><div><b>${"$".repeat(o.$)}</b>entrada</div><div><b>${o.c==="en"?"Sí":"Cerca"}</b>${esc(CL[o.c].replace(" (a confirmar)",""))}</div></div>
   ${o.pr?`<p class="warn">${esc(o.pr)}</p>`:""}
-  <div class="tags">${o.t.map(t=>`<span class="${o.why.includes(TL[t])?"ok":""}">${esc(TL[t])}</span>`).join("")}</div></article>`;
+  <div class="tags">${tagsDe(o)}</div></div></article>`;
 }
 let top3=[];
 function draw(){
   const max=+val("km"),all=score(),ok=all.filter(o=>!o.out).sort((a,b)=>b.s-a.s||a.km-b.km);
+  const antes=top3.map(o=>o.id).join();
   top3=ok.slice(0,3);
   $("sum").textContent=ok.length?`${ok.length} de ${D.length} opciones entran en el límite de ${max} km. Así quedan las tres primeras:`:"Ninguna entra en ese límite: probá con más kilómetros.";
-  $("res").innerHTML=top3.map(card).join("");
-  const win=new Set(top3.map(o=>o.n));
-  $("list").innerHTML=[...all].sort((a,b)=>a.km-b.km).map(o=>`<div class="row${o.out?" out":""}${win.has(o.n)?" win":""}">
-   <div class="nm">${esc(o.n)}<small>${esc(o.p)}${o.out?" · fuera del límite":` · ${o.s}%`}</small></div>
-   <div class="bar"><i style="width:${o.km/10}%"></i><em>${o.km} km</em><span class="lim" style="left:${max/10}%"></span></div></div>`).join("");
+  // Si cambian las tres primeras se vuelven a armar; si no, solo cuentan los porcentajes y se encienden las etiquetas.
+  if(top3.map(o=>o.id).join()!==antes)$("res").innerHTML=top3.map(card).join("");
+  else top3.forEach(o=>{const c=$("res").querySelector(`[data-id="${o.id}"]`);MOV.contar(c.querySelector(".pct"),o.s,"%");c.querySelector(".tags").innerHTML=tagsDe(o)});
+  // La lista va por distancia y se arma una sola vez; cambian el límite, las ganadoras y los porcentajes.
+  const list=$("list");
+  if(!list.children.length)list.innerHTML=[...D].sort((a,b)=>a.km-b.km).map(o=>`<div class="row" data-id="${o.id}">
+   <div class="nm"><img src="${foto(o.id)}" alt="" loading="lazy"><span>${esc(o.n)}<small></small></span></div>
+   <div class="bar"><i style="width:${o.km/10}%"></i><em>${o.km} km</em><span class="lim"></span></div></div>`).join("");
+  const win=new Set(top3.map(o=>o.id));
+  all.forEach(o=>{
+    const r=list.querySelector(`[data-id="${o.id}"]`);
+    r.classList.toggle("out",o.out);r.classList.toggle("win",win.has(o.id));
+    r.querySelector("small").textContent=`${o.p}${o.out?" · fuera del límite":` · ${o.s}%`}`;
+    r.querySelector(".lim").style.left=`${max/10}%`;
+  });
 }
 const K="termas-respuestas";
 function guardar(){

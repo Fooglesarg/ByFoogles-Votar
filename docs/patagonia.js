@@ -54,23 +54,40 @@ function score() {
 function tags(o) {
   return Object.keys(TL).filter(k => o.v[k] >= 4).map(k => `<span class="${o.why.includes(TL[k]) ? "ok" : ""}">${esc(TL[k])}</span>`).join("");
 }
+const MOV = window.MOV || { contar: (el, v, s) => { el.textContent = v + s; }, reordenar() {} };
+const foto = id => `img/p-${id}.webp`;
 function card(o, i) {
-  return `<article class="card${i === 0 ? " first" : ""}"><div class="hd"><h3>${esc(o.n)}</h3><span class="pct">${o.s}%</span></div>
-  <div class="where">${esc(o.sub)}</div><p>${esc(o.d)}</p>
+  return `<article class="card nueva${i === 0 ? " first" : ""}" data-id="${o.id}" style="--d:${i * 0.08}s">
+  <div class="ci"><img src="${foto(o.id)}" alt="" decoding="async"><span class="medalla">${i + 1}</span><h3>${esc(o.n)}</h3><span class="pct" data-v="${o.s}">${o.s}%</span></div>
+  <div class="cb"><div class="where">${esc(o.sub)}</div><p>${esc(o.d)}</p>
   <div class="facts">${o.f.map(([a, b]) => `<div><b>${esc(a)}</b>${esc(b)}</div>`).join("")}</div>
-  <div class="tags">${tags(o)}</div></article>`;
+  <div class="tags">${tags(o)}</div></div></article>`;
 }
 let top3 = [];
 function draw() {
   const all = score();
   const orden = [...all].sort((a, b) => b.s - a.s);
+  const antes = top3.map(o => o.id).join();
   top3 = orden.slice(0, 3);
   $("sum").textContent = `Con tus respuestas, ${top3[0].n} es la que mejor te queda. Así quedan las tres primeras:`;
-  $("res").innerHTML = top3.map(card).join("");
+  // Si cambian las tres primeras se vuelven a armar; si no, solo cuentan los porcentajes y se encienden las etiquetas.
+  if (top3.map(o => o.id).join() !== antes) $("res").innerHTML = top3.map(card).join("");
+  else top3.forEach(o => {
+    const c = $("res").querySelector(`[data-id="${o.id}"]`);
+    MOV.contar(c.querySelector(".pct"), o.s, "%");
+    c.querySelector(".tags").innerHTML = tags(o);
+  });
+  // La lista de las cinco se arma una vez y después se reordena deslizando.
+  const list = $("list");
+  if (!list.children.length) list.innerHTML = D.map(o => `<div class="row" data-id="${o.id}"><div class="nm"><img src="${foto(o.id)}" alt="" loading="lazy"><span>${esc(o.n)}<small>${esc(o.sub)}</small></span></div><div class="bar"><i></i><em></em></div></div>`).join("");
   const win = new Set(top3.map(o => o.id));
-  $("list").innerHTML = orden.map(o => `<div class="row${win.has(o.id) ? " win" : ""}">
-   <div class="nm">${esc(o.n)}<small>${esc(o.sub)}</small></div>
-   <div class="bar"><i style="width:${o.s}%"></i><em>${o.s}%</em></div></div>`).join("");
+  orden.forEach(o => {
+    const r = list.querySelector(`[data-id="${o.id}"]`);
+    r.classList.toggle("win", win.has(o.id));
+    r.querySelector(".bar i").style.width = o.s + "%";
+    MOV.contar(r.querySelector(".bar em"), o.s, "%");
+  });
+  MOV.reordenar(list, orden.map(o => o.id));
 }
 const K = "patagonia-respuestas";
 function guardar() {

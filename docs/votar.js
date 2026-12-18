@@ -3,7 +3,7 @@ const O = {
   patagonia: [
     ["bariloche", "Bariloche", "Salida 1"], ["bolson", "El Bolsón", "Salida 2"],
     ["sma", "San Martín de los Andes", "Salida 3 · incluye Junín"], ["vla", "Villa La Angostura", "Salida 4"],
-    ["chalten", "El Chaltén", "Salida 5 · Patagonia austral, se llega volando"],
+    ["chalten", "El Chaltén", "Salida 5 · se llega volando"],
   ],
   termas: [
     ["dolores", "Dolores", "205 km"], ["guaychu", "Gualeguaychú", "240 km"], ["tapalque", "Tapalqué", "280 km"],
@@ -16,11 +16,13 @@ const O = {
     ["marzo", "Marzo"], ["santa", "Semana Santa (25 al 28 de mar.)"], ["abril", "Abril"], ["mayo", "Mayo"]],
   auto: [["manejo", "Tengo auto y manejo"], ["auto", "Manejo, pero no tengo auto"], ["no", "No tengo auto ni manejo"]],
 };
+const FOTO = { patagonia: id => `img/p-${id}.webp`, termas: id => `img/t-${id}.webp` };
 const nombreDe = (k, id) => (O[k].find(o => o[0] === id) || [, id])[1];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const KT = "votar-link", KB = "votar-borrador";
 const sel = { patagonia: [], termas: [] };
+const MOV = window.MOV || { revelar() {}, confeti() {} };
 let cfToken = null, cfId = null;
 
 // El link personal llega como #t=CODIGO: se guarda en este teléfono y se borra de la barra de direcciones.
@@ -41,14 +43,41 @@ async function api(ruta, datos) {
   return { status: r.status, ...d };
 }
 
+// Las fotos se arman una sola vez; después solo cambian el número y el estado.
+function armarGaleria(k) {
+  $(k).innerHTML = O[k].map(([id, n, s]) => `<button type="button" class="foto" data-k="${k}" data-id="${id}" aria-pressed="false">
+    <img src="${FOTO[k](id)}" alt="" loading="lazy" decoding="async"><span class="rk" aria-hidden="true"></span>
+    <span class="tx"><b>${esc(n)}</b><small>${esc(s)}</small></span></button>`).join("");
+  MOV.revelar($(k).children, 0.05);
+}
 function pintarRanking(k) {
-  $(k).innerHTML = O[k].map(([id, n, s]) => {
-    const i = sel[k].indexOf(id);
-    return `<button type="button" class="opt" data-k="${k}" data-id="${id}" aria-pressed="${i >= 0}"><span class="n">${i >= 0 ? i + 1 : ""}</span><span>${esc(n)}<small>${esc(s)}</small></span></button>`;
+  $(k).querySelectorAll(".foto").forEach(b => {
+    const i = sel[k].indexOf(b.dataset.id);
+    b.setAttribute("aria-pressed", String(i >= 0));
+    b.querySelector(".rk").textContent = i >= 0 ? i + 1 : "";
+  });
+  $(k).classList.toggle("lleno", sel[k].length === 3);
+  const podio = $("podio-" + k), antes = podio.dataset.ids ? podio.dataset.ids.split(",") : [];
+  podio.innerHTML = [0, 1, 2].map(i => {
+    const id = sel[k][i];
+    if (!id) return `<li><b>${i + 1}</b>${i === 0 ? "Tu favorita" : i === 1 ? "Segunda" : "Tercera"}</li>`;
+    return `<li class="lleno${antes[i] !== id ? " nuevo" : ""}"><b>${i + 1}</b><img src="${FOTO[k](id)}" alt=""><span>${esc(nombreDe(k, id))}</span></li>`;
   }).join("");
+  podio.dataset.ids = sel[k].join(",");
 }
 function pintarChecks(k, tipo) {
   $(k).innerHTML = O[k].map(([id, n]) => `<label class="chk"><input type="${tipo}" name="${k}" id="${k}-${id}" value="${id}"><span>${esc(n)}</span></label>`).join("");
+}
+
+// Barra de avance: cinco pasos.
+function avance(b) {
+  const ok = { nombre: !!b.nombre.trim(), patagonia: sel.patagonia.length === 3, termas: sel.termas.length === 3, fechas: b.fechas.length > 0, auto: !!b.auto };
+  const n = Object.values(ok).filter(Boolean).length;
+  document.querySelectorAll("#avance a").forEach(a => a.classList.toggle("ok", ok[a.dataset.p]));
+  for (const p in ok) $("q-" + p).classList.toggle("hecho", ok[p]);
+  $("barra").style.setProperty("--p", n / 5);
+  $("cuenta").textContent = `${n} de 5`;
+  $("enviar").classList.toggle("listo", n === 5);
 }
 
 function borrador() {
@@ -56,6 +85,7 @@ function borrador() {
     fechas: [...document.querySelectorAll("input[name=fechas]:checked")].map(e => e.value),
     auto: (document.querySelector("input[name=auto]:checked") || {}).value || "" };
   try { localStorage.setItem(KB, JSON.stringify(b)); } catch (e) {}
+  if (!$("f").hidden) avance(b);
   return b;
 }
 function cargar(b) {
@@ -67,10 +97,10 @@ function cargar(b) {
 }
 
 function barras(k, puntos) {
-  const lista = O[k].map(([id, n]) => [n, puntos[id] || 0]).sort((a, b) => b[1] - a[1]).filter(x => x[1] > 0);
+  const lista = O[k].map(([id, n]) => [id, n, puntos[id] || 0]).sort((a, b) => b[2] - a[2]).filter(x => x[2] > 0);
   if (!lista.length) return `<p class="hint">Todavía sin votos.</p>`;
-  const max = Math.max(1, ...lista.map(x => x[1]));
-  return lista.map(([n, p], i) => `<div class="row${i === 0 && p > 0 ? " top" : ""}"><span>${esc(n)}</span><div class="bar"><i style="width:${(p / max) * 100}%"></i><em>${p} pts</em></div></div>`).join("");
+  const max = Math.max(1, ...lista.map(x => x[2]));
+  return lista.map(([id, n, p], i) => `<div class="row${p === lista[0][2] ? " top" : ""}"><span class="nm"><img src="${FOTO[k](id)}" alt="" loading="lazy">${esc(n)}</span><div class="bar"><i style="width:${(p / max) * 100}%;--d:${i * 0.07}s"></i><em>${p} pts</em></div></div>`).join("");
 }
 function resultados(r, titulo) {
   const fila = v => `<tr><td><b>${esc(v.nombre)}</b></td><td>${v.patagonia.map(id => esc(nombreDe("patagonia", id))).join(" › ")}</td><td>${v.termas.map(id => esc(nombreDe("termas", id))).join(" › ")}</td><td>${v.fechas.map(id => esc(nombreDe("fechas", id))).join(", ") || "—"}</td><td>${esc(nombreDe("auto", v.auto))}</td></tr>`;
@@ -81,6 +111,7 @@ function resultados(r, titulo) {
     <h2>Quién votó qué</h2>
     <div class="scroll"><table class="quien"><thead><tr><th>Quién</th><th>Patagonia</th><th>Termas</th><th>Fechas</th><th>Auto</th></tr></thead><tbody>${r.votos.map(fila).join("")}</tbody></table></div>`;
   $("res").hidden = false;
+  MOV.revelar([$("res")], 0);
 }
 
 const ERR = { link: "Este link no es válido. Pedí uno nuevo.", cerrado: "La votación ya cerró.", turnstile: "No pudimos verificar que no sos un robot. Probá de nuevo.",
@@ -99,11 +130,11 @@ function cargarTurnstile() {
 async function iniciar() {
   if (!t) { $("cargando").hidden = true; $("sinlink").hidden = false; return; }
   let e;
-  try { e = await api("/api/estado", {}); } catch (x) { $("cargando").textContent = "No hay conexión con la votación. Probá en un rato."; return; }
+  try { e = await api("/api/estado", {}); } catch (x) { $("cargando").textContent = "No hay conexión con la votación. Probá en un rato"; return; }
   $("cargando").hidden = true;
   if (e.status !== 200) {
     if (e.error === "link") { try { localStorage.removeItem(KT); } catch (x) {} $("sinlink").hidden = false; $("sinlink").querySelector("h2").textContent = "Este link no es válido"; return; }
-    $("cargando").hidden = false; $("cargando").textContent = ERR[e.error] || "Algo salió mal."; return;
+    $("cargando").hidden = false; $("cargando").textContent = ERR[e.error] || "Algo salió mal"; return;
   }
   const f = new Date(e.cierre), tz = { timeZone: "America/Argentina/Buenos_Aires" };
   const cierre = `${f.toLocaleDateString("es-AR", { day: "numeric", month: "long", ...tz })} a las ${f.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", ...tz })}`;
@@ -114,6 +145,8 @@ async function iniciar() {
 
   pintarChecks("fechas", "checkbox");
   pintarChecks("auto", "radio");
+  armarGaleria("patagonia");
+  armarGaleria("termas");
   let b = null;
   try { b = JSON.parse(localStorage.getItem(KB) || "null"); } catch (x) {}
   cargar(b || e.voto);
@@ -122,17 +155,19 @@ async function iniciar() {
   pintarRanking("patagonia");
   pintarRanking("termas");
   $("f").hidden = false;
+  $("avance").hidden = false;
   if (e.voto) { $("enviar").textContent = "Cambiar mi voto"; resultados(e.resultados, "Así va la votación"); }
   borrador();
   cargarTurnstile();
 }
 
 document.addEventListener("click", ev => {
-  const b = ev.target.closest(".opt");
+  const b = ev.target.closest("button.foto");
   if (!b) return;
   const k = b.dataset.k, id = b.dataset.id, i = sel[k].indexOf(id);
   if (i >= 0) sel[k].splice(i, 1);
   else if (sel[k].length < 3) sel[k].push(id);
+  else { b.animate?.([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 300 }); return; }
   pintarRanking(k);
   borrador();
 });
@@ -153,9 +188,12 @@ $("f").addEventListener("submit", async ev => {
   cfToken = null;
   try { turnstile.reset(cfId); } catch (x) {}
   if (r.status === 200 && r.ok) {
+    est.className = "ok";
     est.textContent = "¡Listo! Tu voto quedó guardado. Podés cambiarlo hasta el cierre.";
     $("enviar").textContent = "Cambiar mi voto";
+    MOV.confeti($("enviar"));
     resultados(r.resultados, "Así va la votación");
+    setTimeout(() => $("res").scrollIntoView({ behavior: MOV.quieto ? "auto" : "smooth", block: "start" }), 900);
   } else { est.className = "err"; est.textContent = ERR[r.error] || "No se pudo guardar. Probá de nuevo."; }
 });
 

@@ -4,153 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿A qué termas vamos?</title>
-<meta name="description" content="Respondé seis preguntas, mirá qué termas te quedan mejor y mandá tu voto al grupo.">
+<meta name="description" content="Respondé seis preguntas, mirá qué termas te quedan mejor y votalas.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b2a2f">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1f23);--ink:light-dark(#11292e,#e6f1f0);--mute:light-dark(#4f6468,#9fb5b4);--band:#0e5560;--water:light-dark(#d9f1ef,#123a40);--line:light-dark(#d5e3e2,#24474c);--card:light-dark(#ffffff,#10292e);--acc:#ff6b3d;--acc-ink:light-dark(#c2410c,#ff9b74)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--band);color:#fff}
-header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
-header h1{font-size:clamp(32px,5vw,52px)}
-header p{margin:12px 0 0;color:#cfe9e6;max-width:58ch}
-header svg{width:100%;height:auto;display:block}
-@media(max-width:720px){header .wrap{grid-template-columns:1fr}header svg{max-height:170px}}
-.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-@media(max-width:900px){.main{grid-template-columns:1fr}}
-fieldset{border:0;padding:0;margin:0 0 22px}
-legend{font-family:Sora,sans-serif;font-weight:600;font-size:18px;margin-bottom:10px;padding:0}
-legend small{display:block;font:400 14px Inter,sans-serif;color:var(--mute);margin-top:2px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts input{position:absolute;opacity:0;width:1px;height:1px}
-.opts label{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--card);font-size:15px}
-.opts input:checked+label{background:var(--band);border-color:var(--band);color:#fff}
-.opts input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
-.q{counter-increment:q}
-aside{position:sticky;top:16px}
-@media(max-width:900px){aside{position:static}}
-.top h2{font-size:28px;margin-bottom:6px}
-.top>p{margin:0 0 16px;color:var(--mute)}
-.res{display:grid;gap:12px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
-.card.first{border-color:var(--acc);box-shadow:0 6px 24px -12px var(--acc)}
-.card .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
-.card h3{font-size:21px}
-.pct{font:700 22px Sora,sans-serif;color:var(--acc-ink)}
-.where{color:var(--mute);font-size:14px;margin:2px 0 8px}
-.card p{margin:6px 0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--water)}
-.tags span.ok{background:var(--acc);color:#fff}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;font-size:14px}
-.facts b{display:block;font:600 17px Sora,sans-serif}
-@media(max-width:420px){.facts{grid-template-columns:1fr 1fr}}
-.warn{font-size:14px;color:var(--acc-ink)}
-button{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
-button.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-button:focus-visible{outline:3px solid var(--band);outline-offset:2px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
-#msg{font-size:14px;color:var(--mute)}
-.vote{margin-top:20px;padding:16px 18px;border-radius:14px;background:var(--water);display:grid;gap:10px}
-.vote h3{font-size:19px}
-.vote label{font-size:14px;color:var(--mute);display:grid;gap:4px}
-.vote input,.vote select{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.vote input:focus-visible,.vote select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-a.btn{display:inline-flex;align-items:center;font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;background:#1f9d55;color:#fff;text-decoration:none}
-a.btn:focus-visible{outline:3px solid var(--band);outline-offset:2px}
-.all{background:var(--water)}
-.all h2{font-size:clamp(26px,3.5vw,36px)}
-.all>.wrap>p{color:var(--mute);margin:8px 0 20px}
-.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.row .nm{font-weight:600}
-.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.bar{position:relative;height:28px;background:var(--card);border-radius:6px}
-.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--band);opacity:.85}
-.bar em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
-.row.out{opacity:.4}
-.row.win .bar i{background:var(--acc);opacity:1}
-.bar .lim{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--acc-ink)}
-@media(max-width:560px){.row{grid-template-columns:1fr;gap:4px}}
-.note{font-size:13px;color:var(--mute);margin-top:18px}
-.note a{color:inherit}
-@media(prefers-reduced-motion:no-preference){.steam{animation:rise 4s ease-in-out infinite}.steam:nth-of-type(2){animation-delay:1.3s}.steam:nth-of-type(3){animation-delay:2.6s}}
-@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.9}100%{transform:translateY(-18px);opacity:0}}
-</style>
+<link rel="preload" as="image" href="img/h-federacion.webp">
+<link rel="stylesheet" href="estilo.css">
+<style>.wrap{--ancho:1180px}.hero{--alto:min(60svh,540px)}.todas .bar em{left:auto;right:10px;color:var(--mute);text-shadow:none}</style>
+<script src="movimiento.js"></script>
 </head>
 <body>
-<header class="band">
-  <div class="wrap">
-    <div>
-      <h1>¿A qué termas vamos?</h1>
-      <p>Respondé las seis preguntas y la lista se ordena sola. Son 14 complejos termales a menos de 1000 km de CABA, entre Buenos Aires, Entre Ríos y Corrientes.</p>
-    </div>
-    <svg viewBox="0 0 400 200" role="img" aria-label="Pileta termal con vapor junto a un río">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e5560"/><stop offset="1" stop-color="#2f8a8a"/></linearGradient>
-        <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0d6"/><stop offset="1" stop-color="#1fa3a3"/></linearGradient>
-      </defs>
-      <rect width="400" height="200" rx="16" fill="url(#sky)"/>
-      <circle cx="320" cy="62" r="26" fill="#ff9b74"/>
-      <path d="M0 120 Q80 98 160 112 T400 104 V200 H0Z" fill="#1d6f6c"/>
-      <path d="M0 140 Q100 130 200 138 T400 134 V200 H0Z" fill="#3aa0b8" opacity=".55"/>
-      <rect x="60" y="146" width="280" height="40" rx="20" fill="#e8dcc8"/>
-      <rect x="72" y="152" width="256" height="28" rx="14" fill="url(#pool)"/>
-      <path d="M90 162 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>
-      <g stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85">
-        <path class="steam" d="M130 140 q-10 -14 0 -28 q10 -14 0 -28"/>
-        <path class="steam" d="M200 140 q-10 -14 0 -28 q10 -14 0 -28"/>
-        <path class="steam" d="M270 140 q-10 -14 0 -28 q10 -14 0 -28"/>
-      </g>
-      <path d="M30 120 v-34 M30 92 q-14 -6 -22 2 M30 92 q14 -6 22 2 M30 100 q-12 -2 -18 8 M30 100 q12 -2 18 8" stroke="#0b3f40" stroke-width="4" fill="none" stroke-linecap="round"/>
-    </svg>
+<div class="fluido" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="hero">
+  <div class="fotos" aria-hidden="true">
+    <img class="on" src="img/h-federacion.webp" alt="" data-lugar="Termas de Federación · Entre Ríos">
+    <img data-src="img/h-lapaz.webp" alt="" data-lugar="Atardecer en La Paz · Entre Ríos" style="--x:2%;--y:-1%">
+    <img data-src="img/h-epecuen.webp" alt="" data-lugar="Villa Epecuén · Carhué" style="--x:-2%;--y:1%">
+    <img data-src="img/h-palmar.webp" alt="" data-lugar="Parque Nacional El Palmar · cerca de Colón" style="--x:1%;--y:2%">
   </div>
+  <div class="wrap">
+    <p class="kicker"><a href="index.html">Votación</a> · Termas 2027</p>
+    <h1><span class="w" style="--i:0">¿A</span> <span class="w" style="--i:1">qué</span> <span class="w" style="--i:2">termas</span> <span class="w" style="--i:3">vamos?</span></h1>
+    <p class="lead">Respondé las seis preguntas y la lista se ordena sola. Son 14 complejos termales a menos de 1000 km de CABA, entre Buenos Aires, Entre Ríos y Corrientes.</p>
+    <div class="pie"><div class="puntos" aria-hidden="true"></div><span class="lugar" aria-hidden="true"></span></div>
+  </div>
+  <svg class="olas" viewBox="0 0 2400 110" preserveAspectRatio="none" aria-hidden="true">
+    <path class="a" d="M0 58 Q150 34 300 58 T600 58 T900 58 T1200 58 T1500 58 T1800 58 T2100 58 T2400 58 V110 H0Z"/>
+    <path class="b" d="M0 74 Q150 94 300 74 T600 74 T900 74 T1200 74 T1500 74 T1800 74 T2100 74 T2400 74 V110 H0Z"/>
+  </svg>
 </header>
 
-<section class="band">
-  <div class="wrap main">
-    <form id="f">
-      <fieldset class="q"><legend>¿Hasta cuántos kilómetros estamos dispuestas a ir?<small>Por ruta, desde CABA.</small></legend>
+<main class="band"><div class="wrap">
+  <div class="cuest">
+    <form id="f" class="vidrio" data-rev>
+      <fieldset><legend><span>¿Hasta cuántos kilómetros estamos dispuestas a ir?<small>Por ruta, desde CABA.</small></span></legend>
         <div class="opts">
           <input type="radio" name="km" id="km300" value="300"><label for="km300">Hasta 300 km</label>
           <input type="radio" name="km" id="km500" value="500"><label for="km500">Hasta 500 km</label>
           <input type="radio" name="km" id="km700" value="700"><label for="km700">Hasta 700 km</label>
           <input type="radio" name="km" id="km1000" value="1000" checked><label for="km1000">Hasta 1000 km</label>
         </div></fieldset>
-      <fieldset class="q"><legend>¿Cuántos días tenemos?</legend>
+      <fieldset><legend><span>¿Cuántos días tenemos?</span></legend>
         <div class="opts">
           <input type="radio" name="dias" id="d1" value="dia"><label for="d1">Un día, ida y vuelta</label>
           <input type="radio" name="dias" id="d2" value="finde" checked><label for="d2">Fin de semana</label>
           <input type="radio" name="dias" id="d3" value="largo"><label for="d3">4 días o más</label>
         </div></fieldset>
-      <fieldset class="q"><legend>¿Dónde dormimos?</legend>
+      <fieldset><legend><span>¿Dónde dormimos?</span></legend>
         <div class="opts">
           <input type="radio" name="dormir" id="s1" value="carpa" checked><label for="s1">En carpa</label>
           <input type="radio" name="dormir" id="s2" value="techo"><label for="s2">Cabaña u hotel</label>
           <input type="radio" name="dormir" id="s3" value="igual"><label for="s3">Nos da igual</label>
         </div></fieldset>
-      <fieldset class="q"><legend>¿Qué ambiente buscamos?</legend>
+      <fieldset><legend><span>¿Qué ambiente buscamos?</span></legend>
         <div class="opts">
           <input type="radio" name="amb" id="a1" value="tranquilo" checked><label for="a1">Tranquilo, poca gente</label>
           <input type="radio" name="amb" id="a2" value="grande"><label for="a2">Complejo grande, muchas piletas</label>
           <input type="radio" name="amb" id="a3" value="agua"><label for="a3">Termas junto al río o la playa</label>
           <input type="radio" name="amb" id="a4" value="salada"><label for="a4">Agua salada para flotar</label>
         </div></fieldset>
-      <fieldset class="q"><legend>¿Presupuesto para la entrada?</legend>
+      <fieldset><legend><span>¿Presupuesto para la entrada?</span></legend>
         <div class="opts">
           <input type="radio" name="plata" id="p1" value="bajo"><label for="p1">Lo más económico</label>
           <input type="radio" name="plata" id="p2" value="medio" checked><label for="p2">Normal</label>
           <input type="radio" name="plata" id="p3" value="alto"><label for="p3">No importa</label>
         </div></fieldset>
-      <fieldset class="q"><legend>¿Qué más nos gustaría?<small>Podés marcar varias.</small></legend>
+      <fieldset><legend><span>¿Qué más nos gustaría?<small>Podés marcar varias.</small></span></legend>
         <div class="opts">
           <input type="checkbox" name="x" id="x1" value="natural" checked><label for="x1">Naturaleza y senderos</label>
           <input type="checkbox" name="x" id="x2" value="agua"><label for="x2">Río o playa para el día</label>
@@ -160,27 +82,27 @@ a.btn:focus-visible{outline:3px solid var(--band);outline-offset:2px}
         </div></fieldset>
     </form>
 
-    <aside class="top" aria-live="polite">
+    <aside class="vidrio" aria-live="polite" data-rev style="--d:.12s">
       <h2>Las que mejor nos quedan</h2>
       <p id="sum"></p>
-      <div class="res" id="res"></div>
+      <div class="tops" id="res"></div>
       <div class="actions">
         <a class="btn" id="ir" href="index.html">Votar estas termas</a>
         <button type="button" class="alt" id="reset">Volver a empezar</button>
       </div>
-      <p class="note">El voto se hace con tu link personal. Si todavía no lo abriste en este teléfono, abrilo primero desde el mensaje que te mandaron.</p>
+      <p class="note">Al votar se marcan solas en tu voto, en este orden, y las podés cambiar. El voto se hace con tu link personal: si todavía no lo abriste en este teléfono, abrilo primero desde el mensaje.</p>
     </aside>
   </div>
-</section>
 
-<section class="band all">
-  <div class="wrap">
+  <section class="vidrio todas" data-rev>
     <h2>Las 14 opciones, por distancia</h2>
     <p>La línea naranja marca el límite elegido y en naranja se ven las tres primeras. Distancias aproximadas por ruta desde CABA.</p>
     <div id="list"></div>
     <p class="note">Precios: referencias publicadas en medios durante 2026, con fechas distintas; varias se contradicen. Confirmar tarifas, horarios y camping en el sitio de cada complejo antes de viajar. Fuentes: <a href="https://www.canal26.com/turismo/2026/05/28/escapada-termal-en-entre-rios-3-destinos-con-aguas-calientes-y-promos-para-ir-en-2026/">Canal 26</a>, <a href="https://www.cronista.com/clase/break/escapadas-7-opciones-de-termas-en-entre-rios-para-disfrutar-este-fin-de-semana-largo">El Cronista</a>, <a href="https://www.iprofesional.com/turismo/464832-las-termas-con-60-de-descuento-para-jubilados-cuales-son-y-como-aprovechar-el-descuento">iProfesional</a>, <a href="https://www.c5n.com/lifestyle/la-escapada-buenos-aires-un-complejo-termal-maravilloso-la-entrada-sale-6000-n216044">C5N</a>, <a href="https://www.welcomeargentina.com/entrerios/termas.html">WelcomeArgentina</a>, <a href="https://entrerios.gov.ar/dgec/wp-content/uploads/2024/07/Infraestructura-y-Servicios-que-ofrecen-los-complejos-termales.pdf">Gobierno de Entre Ríos</a>.</p>
-  </div>
-</section>
+  </section>
+</div></main>
+
+<footer class="creditos-pie">Fotos de Wikimedia Commons · <a href="creditos.html">créditos</a></footer>
 
 <script src="termas.js"></script>
 </body>
